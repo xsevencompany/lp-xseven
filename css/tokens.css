@@ -1,0 +1,178 @@
+/* ================================================================
+   XSEVEN DESIGN SYSTEM — DESIGN TOKENS
+   Fonte única de verdade. Importar em qualquer projeto XSeven.
+   ================================================================ */
+
+:root {
+  /* ---------- BRAND CORE ---------- */
+  --xs-teal-900:        #052628;   /* teal extra escuro — backgrounds de respiro */
+  --xs-teal-800:        #093C3D;   /* TEAL PRIMÁRIO — identidade */
+  --xs-teal-700:        #0E5254;
+  --xs-teal-600:        #14696C;   /* teal mais claro permitido — ainda puxa verde */
+
+  --xs-green-600:       #0FB320;
+  --xs-green-500:       #11D042;   /* VERDE PRIMÁRIO — CTA, ações */
+  --xs-green-400:       #4DE371;
+  --xs-green-300:       #9DF2B3;
+  --xs-green-glow:      rgba(17, 208, 66, 0.35);
+
+  /* ---------- NEUTRAL SCALE ---------- */
+  --xs-black:           #1A1A1A;   /* PRETO PRIMÁRIO */
+  --xs-ink-900:         #111111;
+  --xs-ink-800:         #1F1F1F;
+  --xs-ink-700:         #2A2A2A;
+  --xs-ink-600:         #3A3A3A;
+  --xs-ink-500:         #6B6B6B;
+  --xs-ink-400:         #9A9A9A;
+  --xs-ink-300:         #C7C7C7;
+  --xs-ink-200:         #E4E4E4;
+  --xs-ink-100:         #F2F2F2;
+  --xs-ink-50:          #FAFAFA;
+  --xs-white:           #FFFFFF;
+
+  /* ---------- SEMANTIC (DARK) ---------- */
+  --xs-bg:              var(--xs-black);
+  --xs-bg-elevated:     var(--xs-ink-800);
+  --xs-bg-card:         var(--xs-ink-700);
+  --xs-bg-muted:        var(--xs-ink-900);
+  --xs-surface-brand:   var(--xs-teal-800);
+
+  --xs-fg:              var(--xs-white);
+  --xs-fg-muted:        var(--xs-ink-200);
+  --xs-fg-subtle:       var(--xs-ink-400);
+  --xs-fg-inverse:      var(--xs-black);
+
+  --xs-border:          rgba(255, 255, 255, 0.08);
+  --xs-border-strong:   rgba(255, 255, 255, 0.16);
+  --xs-border-brand:    rgba(20, 105, 108, 0.40);
+
+  --xs-accent:          var(--xs-green-500);
+  --xs-accent-hover:    var(--xs-green-400);
+  --xs-accent-fg:       var(--xs-white);
+
+  --xs-danger:          #FF5555;
+  --xs-warning:         #FFB547;
+  --xs-success:         var(--xs-green-500);
+  --xs-info:            var(--xs-teal-600);
+
+  /* ---------- TYPOGRAPHY ---------- */
+  --xs-font-display:    'Impact', 'Haettenschweiler', 'Arial Narrow Bold', 'Oswald', sans-serif;
+  --xs-font-body:       'Exo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --xs-font-mono:       'JetBrains Mono', 'Courier New', monospace;
+
+  /* type scale — mobile-first (escala maior no desktop via clamp) */
+  --xs-text-xs:         0.75rem;      /* 12px */
+  --xs-text-sm:         0.875rem;     /* 14px */
+  --xs-text-base:       1rem;         /* 16px */
+  --xs-text-lg:         1.125rem;     /* 18px */
+  --xs-text-xl:         1.25rem;      /* 20px */
+  --xs-text-2xl:        1.5rem;       /* 24px */
+  --xs-text-3xl:        clamp(1.75rem, 1.4rem + 1.8vw, 2.25rem);    /* 28→36 */
+  --xs-text-4xl:        clamp(2rem, 1.5rem + 2.5vw, 2.75rem);        /* 32→44 */
+  --xs-text-5xl:        clamp(2.5rem, 1.8rem + 3.5vw, 3.75rem);      /* 40→60 */
+  --xs-text-6xl:        clamp(3rem, 2rem + 5vw, 5.5rem);             /* 48→88 */
+  --xs-text-display:    clamp(3.5rem, 2.2rem + 6.5vw, 7.5rem);       /* 56→120 */
+
+  --xs-lh-tight:        1.05;
+  --xs-lh-snug:         1.2;
+  --xs-lh-normal:       1.5;
+  --xs-lh-relaxed:      1.65;
+
+  --xs-tracking-tight:  -0.02em;
+  --xs-tracking-normal: 0;
+  --xs-tracking-wide:   0.04em;
+  --xs-tracking-wider:  0.08em;
+  --xs-tracking-widest: 0.14em;
+
+  /* ---------- SPACING (4px base) ---------- */
+  --xs-space-0:         0;
+  --xs-space-1:         0.25rem;    /* 4  */
+  --xs-space-2:         0.5rem;     /* 8  */
+  --xs-space-3:         0.75rem;    /* 12 */
+  --xs-space-4:         1rem;       /* 16 */
+  --xs-space-5:         1.25rem;    /* 20 */
+  --xs-space-6:         1.5rem;     /* 24 */
+  --xs-space-8:         2rem;       /* 32 */
+  --xs-space-10:        2.5rem;     /* 40 */
+  --xs-space-12:        3rem;       /* 48 */
+  --xs-space-16:        4rem;       /* 64 */
+  --xs-space-20:        5rem;       /* 80 */
+  --xs-space-24:        6rem;       /* 96 */
+  --xs-space-32:        8rem;       /* 128 */
+
+  /* section padding — varia entre mobile e desktop */
+  --xs-section-y:       clamp(3.5rem, 2rem + 5vw, 6rem);
+  --xs-section-x:       clamp(1.25rem, 0.5rem + 2vw, 3.75rem);
+  --xs-container:       min(1200px, 100% - 2 * var(--xs-section-x));
+
+  /* ---------- RADII ---------- */
+  --xs-radius-none:     0;
+  --xs-radius-sm:       4px;        /* botões, inputs, chips */
+  --xs-radius-md:       8px;        /* cards pequenos */
+  --xs-radius-lg:       12px;       /* cards médios */
+  --xs-radius-xl:       18px;       /* cards grandes, modais */
+  --xs-radius-pill:     9999px;
+
+  /* ---------- SHADOWS ---------- */
+  --xs-shadow-sm:       0 1px 2px rgba(0, 0, 0, 0.2);
+  --xs-shadow-md:       0 4px 12px rgba(0, 0, 0, 0.25);
+  --xs-shadow-lg:       0 12px 32px rgba(0, 0, 0, 0.35);
+  --xs-shadow-xl:       0 24px 60px rgba(0, 0, 0, 0.45);
+
+  /* glow — assinatura da marca */
+  --xs-glow-green:      0 0 24px rgba(17, 208, 66, 0.35), 0 0 60px rgba(17, 208, 66, 0.15);
+  --xs-glow-green-sm:   0 0 12px rgba(17, 208, 66, 0.4);
+  --xs-glow-teal:       0 0 24px rgba(20, 105, 108, 0.45), 0 0 60px rgba(20, 105, 108, 0.20);
+
+  /* ---------- BORDERS ---------- */
+  --xs-border-width:    1px;
+  --xs-border-width-2:  2px;
+  --xs-border-width-4:  4px;
+
+  /* ---------- MOTION ---------- */
+  --xs-duration-fast:   120ms;
+  --xs-duration-base:   200ms;
+  --xs-duration-slow:   400ms;
+  --xs-duration-slower: 600ms;
+
+  --xs-ease-out:        cubic-bezier(0.22, 1, 0.36, 1);
+  --xs-ease-in-out:     cubic-bezier(0.65, 0, 0.35, 1);
+  --xs-ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---------- Z-INDEX ---------- */
+  --xs-z-base:          0;
+  --xs-z-dropdown:      100;
+  --xs-z-sticky:        200;
+  --xs-z-overlay:       500;
+  --xs-z-modal:         600;
+  --xs-z-toast:         700;
+
+  /* ---------- BREAKPOINTS (referência, usar em media queries) ---------- */
+  /* sm: 480, md: 768, lg: 1024, xl: 1280 */
+
+  /* ---------- GRID ---------- */
+  --xs-grid-gap:        var(--xs-space-6);
+}
+
+/* Light theme override — igual peso ao dark */
+[data-theme="light"] {
+  --xs-bg:              var(--xs-white);
+  --xs-bg-elevated:     var(--xs-ink-50);
+  --xs-bg-card:         var(--xs-white);
+  --xs-bg-muted:        var(--xs-ink-100);
+  --xs-surface-brand:   var(--xs-teal-800);
+
+  --xs-fg:              var(--xs-black);
+  --xs-fg-muted:        #3A3A3A;
+  --xs-fg-subtle:       var(--xs-ink-500);
+  --xs-fg-inverse:      var(--xs-white);
+
+  --xs-border:          rgba(0, 0, 0, 0.08);
+  --xs-border-strong:   rgba(0, 0, 0, 0.16);
+  --xs-border-brand:    rgba(9, 60, 61, 0.25);
+
+  --xs-shadow-sm:       0 1px 2px rgba(9, 60, 61, 0.06);
+  --xs-shadow-md:       0 4px 16px rgba(9, 60, 61, 0.08);
+  --xs-shadow-lg:       0 12px 40px rgba(9, 60, 61, 0.12);
+  --xs-shadow-xl:       0 24px 70px rgba(9, 60, 61, 0.18);
+}

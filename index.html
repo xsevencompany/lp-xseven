@@ -311,6 +311,47 @@
   .lightbox__close { position: fixed; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.1); color: var(--xs-white); font-size: 26px; line-height: 1; }
   .lightbox__close:hover { background: rgba(255,255,255,.2); }
 
+  /* ---------- PROVA SOCIAL EM ABAS (depoimentos / fotos) ---------- */
+  .voices { display: grid; gap: var(--xs-space-8); }
+  .voices__tag { display: inline-block; padding: 6px 14px; border: 1px solid var(--xs-border-strong); border-radius: var(--xs-radius-pill);
+    font-size: 11px; font-weight: 700; letter-spacing: var(--xs-tracking-wide); text-transform: uppercase; color: var(--xs-fg-muted); }
+  .voices__side .xs-h3 { margin-top: var(--xs-space-4); }
+  .voices__side .xs-h3 span { color: var(--xs-green-500); }
+  .voices__tabs { margin-top: var(--xs-space-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--xs-space-2); }
+  .voices__tab { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 12px 14px; text-align: left; font-size: var(--xs-text-base);
+    font-weight: 700; color: var(--xs-fg-subtle); border: 1px solid var(--xs-border); border-radius: var(--xs-radius-md); background: transparent;
+    transition: color var(--xs-duration-base), border-color var(--xs-duration-base), background var(--xs-duration-base); }
+  .voices__n { font-size: 12px; font-weight: 600; color: var(--xs-fg-subtle); }
+  .voices__arrow { margin-left: auto; font-size: 18px; opacity: .35; transition: opacity var(--xs-duration-base), transform var(--xs-duration-base) var(--xs-ease-out); }
+  .voices__tab:hover { color: var(--xs-white); }
+  .voices__tab[aria-selected="true"] { color: var(--xs-white); border-color: var(--xs-green-500); background: rgba(17,208,66,.08); }
+  .voices__tab[aria-selected="true"] .voices__n, .voices__tab[aria-selected="true"] .voices__arrow { color: var(--xs-green-500); opacity: 1; }
+  .voices__tab[aria-selected="true"] .voices__arrow { transform: translate(2px, -2px); }
+  .voices__hint { margin-top: var(--xs-space-4); font-size: var(--xs-text-sm); color: var(--xs-fg-subtle); }
+  .voices__stage { position: relative; height: 480px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent); }
+  .voices__panel { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--xs-space-3); animation: voicesIn .5s var(--xs-ease-out); }
+  .voices__panel[hidden] { display: none; }
+  @keyframes voicesIn { from { opacity: 0; transform: translateY(16px); } }
+  .vcol { overflow: hidden; }
+  .vcol__track { display: flex; flex-direction: column; gap: var(--xs-space-3); padding-bottom: var(--xs-space-3); animation: vscroll 36s linear infinite; }
+  .vcol:nth-child(2) .vcol__track { animation-direction: reverse; animation-duration: 42s; }
+  .voices__stage:hover .vcol__track, .voices__stage.is-paused .vcol__track { animation-play-state: paused; }
+  @keyframes vscroll { to { transform: translateY(calc(-100% / 3)); } }
+  .voices .wpp { aspect-ratio: auto; padding: var(--xs-space-3); cursor: zoom-in; transition: border-color var(--xs-duration-base); }
+  .voices .wpp img { width: 100%; height: auto; }
+  .voices .photo { aspect-ratio: auto; width: 100%; height: auto; display: block; cursor: zoom-in; transition: border-color var(--xs-duration-base); }
+  .voices .wpp:hover, .voices .photo:hover { border-color: var(--xs-green-500); }
+  @media (min-width: 1024px) {
+    .voices { grid-template-columns: 5fr 7fr; gap: var(--xs-space-12); align-items: center; }
+    .voices__tabs { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--xs-border); }
+    .voices__tab { border: 0; border-bottom: 1px solid var(--xs-border); border-radius: 0; min-height: 64px; padding: 16px 4px; font-size: var(--xs-text-lg); }
+    .voices__tab[aria-selected="true"] { background: transparent; border-bottom-color: var(--xs-green-500); }
+    .voices__stage { height: 620px; }
+    .voices__panel { gap: var(--xs-space-4); }
+  }
+  @media (prefers-reduced-motion: reduce) { .vcol__track { animation: none; } .voices__stage { overflow-y: auto; } }
+
   /* ---------- RESPONSIVO ---------- */
   html, body { overflow-x: clip; }
   .hero__grid > * { min-width: 0; }
@@ -488,41 +529,20 @@
       </div>
 
       <div class="block">
-        <div class="block__head"><div><h3 class="xs-h3">Quem vive a experiência, recomenda.</h3><span class="xs-divider xs-divider--green"></span></div></div>
-        <div class="rail" aria-label="Depoimentos">
-        <div class="rail__track">
-          <div class="ph video">Depoimento em vídeo</div>
-          <figure class="wpp"><img src="assets/depoimentos/wpp1.jpg" alt="Depoimento no WhatsApp de Ricardo Nunes, Mega Forte" loading="lazy"></figure>
-          <img class="photo" src="assets/fotos/foto1.jpg" alt="Equipe XSeven com clientes" loading="lazy">
-          <figure class="wpp"><img src="assets/depoimentos/wpp2.jpg" alt="Depoimento no WhatsApp de Marcelo Cerqueira, Farmácias Cerqueira" loading="lazy"></figure>
-          <img class="photo" src="assets/fotos/foto2.jpg" alt="Equipe XSeven com clientes" loading="lazy">
-          <div class="ph video">Depoimento em vídeo</div>
-          <figure class="wpp"><img src="assets/depoimentos/wpp3.jpg" alt="Depoimento no WhatsApp de Sílvio, Chamaviva" loading="lazy"></figure>
-          <img class="photo" src="assets/fotos/foto3.jpg" alt="Equipe XSeven com clientes" loading="lazy">
-          <figure class="wpp"><img src="assets/depoimentos/wpp4.jpg" alt="Depoimento no WhatsApp de Thiago Henrique, Soltech" loading="lazy"></figure>
-          <img class="photo" src="assets/fotos/foto4.jpg" alt="Equipe XSeven com clientes" loading="lazy">
-          <div class="ph video">Depoimento em vídeo</div>
-          <figure class="wpp"><img src="assets/depoimentos/wpp5.jpg" alt="Depoimento no WhatsApp de Leonardo Stellfeld" loading="lazy"></figure>
-          <img class="photo" src="assets/fotos/foto5.jpg" alt="Equipe XSeven com clientes" loading="lazy">
-          <figure class="wpp"><img src="assets/depoimentos/wpp6.jpg" alt="Depoimento no WhatsApp de cliente XSeven" loading="lazy"></figure>
-          <img class="photo" src="assets/fotos/foto6.jpg" alt="Equipe XSeven com clientes" loading="lazy">
-          <!-- cópia para o looping contínuo -->
-          <div aria-hidden="true" class="ph video">Depoimento em vídeo</div>
-          <figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp1.jpg" alt="" loading="lazy"></figure>
-          <img class="photo" aria-hidden="true" src="assets/fotos/foto1.jpg" alt="" loading="lazy">
-          <figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp2.jpg" alt="" loading="lazy"></figure>
-          <img class="photo" aria-hidden="true" src="assets/fotos/foto2.jpg" alt="" loading="lazy">
-          <div aria-hidden="true" class="ph video">Depoimento em vídeo</div>
-          <figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp3.jpg" alt="" loading="lazy"></figure>
-          <img class="photo" aria-hidden="true" src="assets/fotos/foto3.jpg" alt="" loading="lazy">
-          <figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp4.jpg" alt="" loading="lazy"></figure>
-          <img class="photo" aria-hidden="true" src="assets/fotos/foto4.jpg" alt="" loading="lazy">
-          <div aria-hidden="true" class="ph video">Depoimento em vídeo</div>
-          <figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp5.jpg" alt="" loading="lazy"></figure>
-          <img class="photo" aria-hidden="true" src="assets/fotos/foto5.jpg" alt="" loading="lazy">
-          <figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp6.jpg" alt="" loading="lazy"></figure>
-          <img class="photo" aria-hidden="true" src="assets/fotos/foto6.jpg" alt="" loading="lazy">
-        </div>
+        <div class="voices">
+          <div class="voices__side">
+            <span class="voices__tag">Na prática</span>
+            <h3 class="xs-h3">Quem vive a experiência, <span>recomenda.</span></h3>
+            <div class="voices__tabs" role="tablist" aria-label="Prova social">
+              <button class="voices__tab" role="tab" id="vt-dep" aria-selected="true" aria-controls="vp-dep"><span class="voices__n">01</span>Depoimentos<span class="voices__arrow" aria-hidden="true">↗</span></button>
+              <button class="voices__tab" role="tab" id="vt-fot" aria-selected="false" aria-controls="vp-fot" tabindex="-1"><span class="voices__n">02</span>Fotos<span class="voices__arrow" aria-hidden="true">↗</span></button>
+            </div>
+            <p class="voices__hint">Clique em uma imagem para ampliar.</p>
+          </div>
+          <div class="voices__stage">
+            <div class="voices__panel is-active" id="vp-dep" role="tabpanel" aria-labelledby="vt-dep"><div class="vcol"><div class="vcol__track"><figure class="wpp"><img src="assets/depoimentos/wpp1.jpg" alt="Depoimento no WhatsApp de Ricardo Nunes, Mega Forte" loading="lazy"></figure><figure class="wpp"><img src="assets/depoimentos/wpp3.jpg" alt="Depoimento no WhatsApp de Sílvio, Chamaviva" loading="lazy"></figure><figure class="wpp"><img src="assets/depoimentos/wpp5.jpg" alt="Depoimento no WhatsApp de Leonardo Stellfeld" loading="lazy"></figure><figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp1.jpg" alt="" loading="lazy"></figure><figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp3.jpg" alt="" loading="lazy"></figure><figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp5.jpg" alt="" loading="lazy"></figure><figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp1.jpg" alt="" loading="lazy"></figure><figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp3.jpg" alt="" loading="lazy"></figure><figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp5.jpg" alt="" loading="lazy"></figure></div></div><div class="vcol"><div class="vcol__track"><figure class="wpp"><img src="assets/depoimentos/wpp2.jpg" alt="Depoimento no WhatsApp de Marcelo Cerqueira, Farmácias Cerqueira" loading="lazy"></figure><figure class="wpp"><img src="assets/depoimentos/wpp4.jpg" alt="Depoimento no WhatsApp de Thiago Henrique, Soltech" loading="lazy"></figure><figure class="wpp"><img src="assets/depoimentos/wpp6.jpg" alt="Depoimento no WhatsApp de cliente XSeven" loading="lazy"></figure><figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp2.jpg" alt="" loading="lazy"></figure><figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp4.jpg" alt="" loading="lazy"></figure><figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp6.jpg" alt="" loading="lazy"></figure><figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp2.jpg" alt="" loading="lazy"></figure><figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp4.jpg" alt="" loading="lazy"></figure><figure class="wpp" aria-hidden="true"><img src="assets/depoimentos/wpp6.jpg" alt="" loading="lazy"></figure></div></div></div>
+            <div class="voices__panel" id="vp-fot" role="tabpanel" aria-labelledby="vt-fot" hidden><div class="vcol"><div class="vcol__track"><img class="photo" src="assets/fotos/foto1.jpg" alt="Bastidores: equipe XSeven com clientes" loading="lazy"><img class="photo" src="assets/fotos/foto5.jpg" alt="Bastidores: equipe XSeven com clientes" loading="lazy"><img class="photo" src="assets/fotos/foto3.jpg" alt="Bastidores: equipe XSeven com clientes" loading="lazy"><img class="photo" aria-hidden="true" src="assets/fotos/foto1.jpg" alt="" loading="lazy"><img class="photo" aria-hidden="true" src="assets/fotos/foto5.jpg" alt="" loading="lazy"><img class="photo" aria-hidden="true" src="assets/fotos/foto3.jpg" alt="" loading="lazy"><img class="photo" aria-hidden="true" src="assets/fotos/foto1.jpg" alt="" loading="lazy"><img class="photo" aria-hidden="true" src="assets/fotos/foto5.jpg" alt="" loading="lazy"><img class="photo" aria-hidden="true" src="assets/fotos/foto3.jpg" alt="" loading="lazy"></div></div><div class="vcol"><div class="vcol__track"><img class="photo" src="assets/fotos/foto2.jpg" alt="Bastidores: equipe XSeven com clientes" loading="lazy"><img class="photo" src="assets/fotos/foto4.jpg" alt="Bastidores: equipe XSeven com clientes" loading="lazy"><img class="photo" src="assets/fotos/foto6.jpg" alt="Bastidores: equipe XSeven com clientes" loading="lazy"><img class="photo" aria-hidden="true" src="assets/fotos/foto2.jpg" alt="" loading="lazy"><img class="photo" aria-hidden="true" src="assets/fotos/foto4.jpg" alt="" loading="lazy"><img class="photo" aria-hidden="true" src="assets/fotos/foto6.jpg" alt="" loading="lazy"><img class="photo" aria-hidden="true" src="assets/fotos/foto2.jpg" alt="" loading="lazy"><img class="photo" aria-hidden="true" src="assets/fotos/foto4.jpg" alt="" loading="lazy"><img class="photo" aria-hidden="true" src="assets/fotos/foto6.jpg" alt="" loading="lazy"></div></div></div>
+          </div>
         </div>
       </div>
 
@@ -615,19 +635,34 @@
   // toque no celular: pausa / retoma o looping
   // clique numa foto/print abre a imagem inteira; clique no resto da faixa pausa/retoma
   const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightboxImg');
-  document.querySelectorAll('.rail').forEach(r => r.addEventListener('click', e => {
-    const img = e.target.closest('.photo, .wpp')?.matches('img') ? e.target.closest('.photo') : e.target.closest('.wpp')?.querySelector('img');
-    if (img) { lbImg.src = img.src; lbImg.alt = img.alt; r.classList.add('is-paused'); lb.showModal(); return; }
-    r.classList.toggle('is-paused');
-  }));
-  lb.addEventListener('close', () => document.querySelectorAll('.rail').forEach(r => r.classList.remove('is-paused')));
+  const vStage = document.querySelector('.voices__stage');
+  vStage.addEventListener('click', e => {
+    const img = e.target.closest('.photo') || e.target.closest('.wpp')?.querySelector('img');
+    if (img) { lbImg.src = img.src; lbImg.alt = img.alt; vStage.classList.add('is-paused'); lb.showModal(); return; }
+    vStage.classList.toggle('is-paused');
+  });
+  lb.addEventListener('close', () => vStage.classList.remove('is-paused'));
+  // abas: depoimentos / fotos (setas do teclado também trocam)
+  const vTabs = [...document.querySelectorAll('.voices__tab')];
+  const selectTab = t => vTabs.forEach(b => {
+    const on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+    const panel = document.getElementById(b.getAttribute('aria-controls'));
+    panel.hidden = !on; panel.classList.toggle('is-active', on);
+  });
+  vTabs.forEach((b, i) => {
+    b.addEventListener('click', () => selectTab(b));
+    b.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault(); const n = vTabs[(i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : vTabs.length - 1)) % vTabs.length]; selectTab(n); n.focus();
+    });
+  });
   lb.querySelector('.lightbox__close').addEventListener('click', () => lb.close());
   lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
   // aparição conforme rola a página
   (() => {
     const groups = [
       '.hero__grid > div:first-child > *', '.panel', '.trust',
-      '.sec-head', '.stat', '.block__head', '.case', '.rail', '.proof__cta',
+      '.sec-head', '.stat', '.block__head', '.case', '.voices__side', '.voices__stage', '.proof__cta',
       '.cycle', '.close'
     ];
     groups.forEach(sel => document.querySelectorAll(sel).forEach((el, i) => {
